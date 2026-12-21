@@ -21,10 +21,10 @@ No path given: infer the plan file from conversation context (the doc just writt
 
 ## Profiles
 
-The file name picks a profile: `ROADMAP.md`, `SPEC.md`, or `NN-<feature>.md` (two digits, hyphen) for a feature plan. Any other file gets the generic review. A profile sets the default rounds, and its kind of review and questions go into the reviewer prompt: for ROADMAP they replace the **Identify** list and the reviewer reports a result per milestone per check; for SPEC and feature plan they are added to it.
+The file name picks a profile: `ROADMAP.md`, `SPEC.md` for a milestone spec, or `NN-<feature>.md` (two digits, hyphen) for a feature plan. A `SPEC.md` with a `ROADMAP.md` beside it in the same directory is the central spec and gets the generic review, as does any other file. A profile sets the default rounds, and its kind of review and questions go into the reviewer prompt: for ROADMAP they replace the **Identify** list and the reviewer reports a result per milestone per check; for SPEC and feature plan they are added to it.
 
 - **ROADMAP** — 2 rounds; run the second only if the first changed milestone order or boundaries. Systematic, not precise: walk every milestone row against the same checks and report a result per milestone per check, so nothing is skipped or sampled. Review only milestone order, boundaries and dependencies. Does each milestone name a capability that is demonstrable on its own? Any milestone that cannot be shown to someone? Any milestone that depends on a later one? Any long-lead dependency missing from the table? Does every capability in the source doc land in exactly one milestone? Is each milestone boundary a point where work could stop and still be useful? Exit criteria of milestones without a SPEC are provisional: do not review them for precision — each SPEC firms its own. Do not review wording or anything at feature level.
-- **SPEC** — 3 rounds. Precise on contracts: every plan under it inherits them. Are the contracts complete enough to build against without guessing? Does anything conflict with the design doc (the design wins)? Are the exit criteria checkable by someone who did not write them? Is each exit criterion traced to the design doc section it comes from? Does any claim lack support in the source doc — and should it be an open question instead?
+- **SPEC** — 3 rounds. Precise on contracts: every plan under it inherits them. Are the contracts complete enough to build against without guessing? Does anything conflict with the central spec (the central spec wins)? Are the exit criteria checkable by someone who did not write them? Is each exit criterion traced to the central spec section it comes from? Does any claim lack support in the source doc — and should it be an open question instead?
 - **Feature plan** — 2 rounds. Granular and precise: check every claim about existing code against the code and cite file:line. Is this one landable PR chain, or two? Does it depend on a later-numbered plan? Does the `Depends on` line match what the plan actually consumes? Does every build item have a test that locks the behavior? Does every acceptance criterion name how it is verified? Are the decisions it pins for downstream work stated explicitly?
 
 ## Procedure
@@ -33,9 +33,9 @@ Repeat up to N rounds:
 
 ### 1. Launch reviewer subagent
 
-Fresh agent per round — never reuse the previous reviewer, so each round reads the document cold, the way a new implementer would. Pass the plan path plus, when the plan's header links them (e.g. a `Spec:` line), the paths of the SPEC and design doc it derives from. Prompt template (adapt paths/focus/profile):
+Fresh agent per round — never reuse the previous reviewer, so each round reads the document cold, the way a new implementer would. Pass the plan path plus, when the plan's header links them (e.g. a `Spec:` line), the paths of the milestone spec and central spec it derives from. Prompt template (adapt paths/focus/profile):
 
-> Review `<plan-path>` as a skeptical senior engineer who must implement it tomorrow. It derives from `<spec-path>` and `<design-path>`. Identify:
+> Review `<plan-path>` as a skeptical senior engineer who must implement it tomorrow. It derives from `<milestone-spec-path>` and `<central-spec-path>`. Identify:
 > - **Gaps** — missing steps, unhandled cases, undefined interfaces, absent success criteria
 > - **Assumptions** — anything taken as true but unverified (APIs, data shapes, perf, team capacity)
 > - **Limitations** — scope constraints or trade-offs the plan doesn't acknowledge

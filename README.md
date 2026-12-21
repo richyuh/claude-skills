@@ -21,7 +21,7 @@ A skill is a folder with a `SKILL.md` whose frontmatter `description` tells Clau
 | Skill | What it does |
 |---|---|
 | [`dispatch`](dispatch) | Hand a prompt to a background subagent and get control back immediately. Supports context-inheriting forks, worktree isolation, and model overrides. |
-| [`plan-to-project-tree`](plan-to-project-tree) | Expand one plan or design doc into a `docs/plans/<project>` tree: a ROADMAP, a capability-named directory per milestone with a durable SPEC, and numbered feature plans in build order. |
+| [`plan-to-project-tree`](plan-to-project-tree) | Expand one plan or design doc into a `specs/` tree: the doc as central SPEC, a ROADMAP, an `MNN-<capability>` directory per milestone with its milestone SPEC, and numbered feature plans in build order. |
 | [`review-plan`](review-plan) | Harden a plan or design doc in a loop: a fresh reviewer subagent finds gaps and ambiguities, the good suggestions get applied, repeat until it approves. |
 | [`features-roadmap`](features-roadmap) | Deep-dive a repo with parallel explore agents and write a `FEATURES.md` roadmap covering features, hygiene, build, docs, and security. |
 | [`explain-step-by-step`](explain-step-by-step) | Explain code one line or idea per turn, pausing until you say you're ready for the next part. |

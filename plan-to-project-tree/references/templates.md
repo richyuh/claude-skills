@@ -7,19 +7,19 @@ Shapes, not scripts. Drop a section that has nothing real to say; never keep a h
 ```markdown
 # Roadmap
 
-Living tracker for the <program> build. Source of the milestones: [design §N](<design-doc>#<anchor>). Each milestone's SPEC is authoritative for its exit criteria. Update statuses here as work lands; keep detail in each milestone's SPEC and plans.
+Living tracker for the <program> build. Source of the milestones: [central spec §N](SPEC.md#<anchor>). Each milestone's SPEC is authoritative for its exit criteria. Update statuses here as work lands; keep detail in each milestone's SPEC and plans.
 
 Last updated: YYYY-MM-DD.
 
 ## Milestones
 
-Milestones are written "Milestone 1" … "Milestone N" (never bare `M1` if that namespace belongs to the design invariants).
+Milestones are written "Milestone 1" … "Milestone N" (never bare `M1` if that namespace belongs to the central spec invariants).
 
-<Ordering decision (YYYY-MM-DD): state any deviation from the design doc's order and why. The design doc stays unchanged; this table governs sequencing.>
+<Ordering decision (YYYY-MM-DD): state any deviation from the central spec's order and why. The central spec stays unchanged; this table governs sequencing.>
 
 | Milestone | Meaning | Exit criterion | Status | Plans |
 |---|---|---|---|---|
-| **Milestone 1: <capability>** | <what exists and is demonstrable when this lands> | <SPEC exit criteria, abridged> | in progress | [<capability>/SPEC.md](<capability>/SPEC.md) |
+| **Milestone 1: <capability>** | <what exists and is demonstrable when this lands> | <SPEC exit criteria, abridged> | in progress | [MNN-<capability>/SPEC.md](MNN-<capability>/SPEC.md) |
 | **Milestone 2: <capability>** | <…> | <provisional: what will be demonstrable> | not started | — |
 
 ## Long-lead external dependencies (start now, independent of milestone order)
@@ -27,19 +27,19 @@ Milestones are written "Milestone 1" … "Milestone N" (never bare `M1` if that 
 | Item | Why | Lead time | Status |
 |---|---|---|---|
 
-## Open decisions (design §N)
+## Open decisions (central spec §N)
 
 - **Milestone 1:** <decision id and the choice pending>
 ```
 
-## `<capability>/SPEC.md`
+## `MNN-<capability>/SPEC.md`
 
 ```markdown
 # <Capability> — spec
 
 > **Status:** `[PLANNED]` — rev 1.
 > **Roadmap:** Milestone N ([ROADMAP](../ROADMAP.md)).
-> **Design references:** [design §N](../<design-doc>#<anchor>), invariant <id>.
+> **Central spec references:** [central spec §N](../SPEC.md#<anchor>), invariant <id>.
 
 ## Goal
 
