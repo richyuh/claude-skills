@@ -25,37 +25,42 @@ Repeat up to N rounds (default 3):
 
 ### 1. Launch reviewer subagent
 
-Fresh agent per round — never reuse the previous reviewer, so each round reads the document cold, the way a new implementer would. Prompt template (adapt paths/focus):
+Fresh agent per round — never reuse the previous reviewer, so each round reads the document cold, the way a new implementer would. Pass the plan path plus, when the plan's header links them (e.g. a `Spec:` line), the paths of the SPEC and design doc it derives from. Prompt template (adapt paths/focus):
 
-> Review `<plan-path>` as a skeptical senior engineer who must implement it tomorrow. Identify:
+> Review `<plan-path>` as a skeptical senior engineer who must implement it tomorrow. It derives from `<spec-path>` and `<design-path>`. Identify:
 > - **Gaps** — missing steps, unhandled cases, undefined interfaces, absent success criteria
 > - **Assumptions** — anything taken as true but unverified (APIs, data shapes, perf, team capacity)
 > - **Limitations** — scope constraints or trade-offs the plan doesn't acknowledge
 > - **Mistakes** — factual/technical errors, contradictions, infeasible steps
 > - **Ambiguities** — anything two implementers would interpret differently
+> - **Simpler route** — whether a simpler route meets the plan's goal, and text that can be deleted. A finding may be a removal.
 >
-> For each finding: severity (blocker / major / minor), the exact section/line, and a concrete suggested fix. Verify claims against the actual codebase where the plan references real files or APIs — do not take the plan's word for it.
+> For each finding: severity (blocker / major / minor), the exact section/line, a concrete suggested fix, and for any finding about code or a contract, the file:line or doc section it rests on. Verify claims against the actual codebase where the plan references real files or APIs — do not take the plan's word for it.
 >
 > End with an explicit verdict on its own line: `VERDICT: APPROVED` (ready to implement as written) or `VERDICT: NOT APPROVED` (blockers or majors remain). Approve only if you would start implementing without further questions.
+>
+> **Already considered, do not raise again unless you have new evidence:**
+> - <one line per finding rejected in earlier rounds>
 
 If a designated reviewer agent type exists in this session (e.g. a reviewer subagent), it may be used; otherwise `general-purpose` (or `fork` when session context matters).
 
 ### 2. Triage the review
 
-You are the editor, not a stenographer. For each finding, judge:
+You are the editor, not a stenographer. Triage blockers and majors only; minor findings go in the final report, not the plan. For each blocker or major, judge:
 
 - **Apply**: real gap/error/ambiguity a fresh implementer would hit. Concrete, correct, actionable.
-- **Reject**: reviewer misread the doc, invented a requirement, restated a deliberate scope decision as a flaw, nitpicked style, or proposed scope creep. Low-value or wrong findings get dropped — do not pad the plan to appease the reviewer.
+- **Reject**: reviewer misread the doc, invented a requirement, restated a deliberate scope decision as a flaw, nitpicked style, proposed scope creep, or made a claim about code or a contract without citing the file:line or doc section. Low-value or wrong findings get dropped — do not pad the plan to appease the reviewer.
 
-When rejecting a blocker/major, note the reason in one line (for the final report), since ignoring a blocker is a judgment call the user should see.
+When rejecting a blocker/major, note the reason in one line (for the final report and every later round's reviewer), since ignoring a blocker is a judgment call the user should see.
 
 ### 3. Address accepted findings
 
-Edit the plan file directly. Keep the document's voice and structure; strengthen, don't bloat. If a finding requires information you can get (read code, check an API), get it and resolve the point rather than adding a "TBD".
+Edit the plan file directly. Keep the document's voice and structure; strengthen, don't bloat. Apply a removal by deleting the text. If a finding requires information you can get (read code, check an API), get it and resolve the point rather than adding a "TBD".
 
 ### 4. Check exit condition
 
 - Reviewer said `VERDICT: APPROVED` — stop, report.
+- Review has no blockers or majors — stop, report.
 - Round cap reached — stop, report remaining open items.
 - Otherwise — next round with a fresh reviewer.
 
@@ -66,6 +71,7 @@ Short summary to the user:
 - Rounds run, final verdict.
 - Per round: findings applied vs rejected (counts + the notable ones, one line each).
 - Rejected blockers/majors with the one-line reason.
+- Minor findings, one line each.
 - If not approved at cap: what's still open and your own judgment on whether it's ready to implement anyway.
 
 ## Notes
