@@ -39,10 +39,14 @@ docs/plans/
 4. **Confirm before writing.** Show the user the milestone table (number, capability name, steps folded in, one-line meaning) and the proposed build order. Ask about any ordering deviation from the source doc. Do not create files until they confirm — renaming a tree later is expensive.
 5. **Write ROADMAP.md** — milestone table, step table with abridged exit criteria and status, long-lead external dependencies, open decisions gating early steps. Statuses start `not started` except work already done. **Run its review gate before writing anything under it.**
 6. **Write the active milestone's `SPEC.md`.** Later milestones live as ROADMAP rows until reached — a SPEC written years ahead of its build is fiction. **Run its review gate before writing feature plans**, which inherit every contract it gets wrong.
-7. **Write the feature plans, split by PR chain.** Each `NN-` plan is one landable chain: 4-8 build items, its own tests, an entry in the SPEC. If a plan needs more than ~8 items, split it. Number in build order; earlier plans must not depend on later ones. **Every plan gets its own review gate.**
+7. **Write the feature plans, split by PR chain.** Each `NN-` plan is one landable chain: 4-8 build items, its own tests, an entry in the SPEC. If a plan needs more than ~8 items, split it. A plan states decisions and contracts, not code or SQL. Number in build order; earlier plans must not depend on later ones. **Every plan gets its own review gate.**
 8. **Move the source doc into `docs/plans/<project>/`** with a `YYYY-MM-DD-` prefix if not already there, tag it `[DESIGN]`, and link it from every SPEC's "Design references" line.
 9. **Write/update `docs/plans/README.md`** — the structure block, the conventions list, and an index table (location, scope, status): a row per project linking its ROADMAP, then a row per doc within the project you just wrote.
 10. **Reread only the headings and labels.** Any that needs its body to make sense gets renamed. Then report the tree.
+
+## When a milestone closes
+
+If the source doc is already the design doc of a `docs/plans/<project>/` that has a ROADMAP.md, the tree exists: write only the newly active milestone's SPEC.md and feature plans (steps 6–7, with their review gates), update the ROADMAP and `docs/plans/README.md` statuses and rows for them, and regenerate nothing that exists.
 
 ## Review gates
 

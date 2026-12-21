@@ -96,8 +96,9 @@ One paragraph: the capability that exists when this milestone is done, in produc
 
 > **Status:** `[PLANNED]`.
 > **Spec:** [SPEC.md](SPEC.md) — <section>.
-> **Delivers:** <one line: what works after this PR chain>.
+> **Goal:** <one line: what works after this PR chain>.
 > **Why:** <why this is worth its own plan and why now — the cost of getting it wrong>.
+> **Depends on:** <earlier plans by number and what each provides, or "no other Milestone N plan">. **Unblocks:** <later plans by number and what they consume>.
 
 ## Scope
 
@@ -113,6 +114,18 @@ One paragraph: the capability that exists when this milestone is done, in produc
 ## Pins chosen in this PR
 
 <Decisions this PR fixes for everything downstream: seeds, thresholds, schemas, naming.>
+
+## Acceptance criteria
+
+| Criterion | Verified by |
+|---|---|
+| <observable behavior; SPEC exit criterion N where it closes one> | <test / local end-to-end run / staging or measured run> |
+
+Not verified here: <what this plan leaves unproven, and where it gets proven>.
+
+## Escalation
+
+The builder stops and reports for: a change to a SPEC contract; a file owned by another plan. Everything else the builder decides and records under `## Deviations from the plan text`.
 
 ## Tests
 
