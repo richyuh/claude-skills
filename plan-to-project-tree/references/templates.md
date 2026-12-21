@@ -7,7 +7,7 @@ Shapes, not scripts. Drop a section that has nothing real to say; never keep a h
 ```markdown
 # Roadmap
 
-Living tracker for the <program> build. Source of the step definitions and exit criteria: [design §N](<design-doc>#<anchor>). Update statuses here as work lands; keep detail in per-step plan files.
+Living tracker for the <program> build. Source of the milestones: [design §N](<design-doc>#<anchor>). Each milestone's SPEC is authoritative for its exit criteria. Update statuses here as work lands; keep detail in each milestone's SPEC and plans.
 
 Last updated: YYYY-MM-DD.
 
@@ -17,24 +17,19 @@ Milestones are written "Milestone 1" … "Milestone N" (never bare `M1` if that 
 
 <Ordering decision (YYYY-MM-DD): state any deviation from the design doc's order and why. The design doc stays unchanged; this table governs sequencing.>
 
-| Milestone | Made of steps | Meaning |
-|---|---|---|
-| **Milestone 1: <capability>** | 0–2 | <what exists and is demonstrable when this lands> |
-
-## Steps
-
-| # | Step | Exit criterion (abridged — full text in design §N) | Status | Plan file |
+| Milestone | Meaning | Exit criterion | Status | Plans |
 |---|---|---|---|---|
-| 0 | <step> | <observable condition> | not started | [<capability>/SPEC.md](<capability>/SPEC.md) + plans 01–0N |
+| **Milestone 1: <capability>** | <what exists and is demonstrable when this lands> | <SPEC exit criteria, abridged> | in progress | [<capability>/SPEC.md](<capability>/SPEC.md) |
+| **Milestone 2: <capability>** | <…> | <provisional: what will be demonstrable> | not started | — |
 
-## Long-lead external dependencies (start now, independent of step order)
+## Long-lead external dependencies (start now, independent of milestone order)
 
 | Item | Why | Lead time | Status |
 |---|---|---|---|
 
-## Open decisions gating early steps (design §N)
+## Open decisions (design §N)
 
-- **Step 1–2 gates:** <decision id and the choice pending>
+- **Milestone 1:** <decision id and the choice pending>
 ```
 
 ## `<capability>/SPEC.md`
@@ -43,7 +38,7 @@ Milestones are written "Milestone 1" … "Milestone N" (never bare `M1` if that 
 # <Capability> — spec
 
 > **Status:** `[PLANNED]` — rev 1.
-> **Roadmap:** step N, Milestone N ([ROADMAP](../ROADMAP.md)).
+> **Roadmap:** Milestone N ([ROADMAP](../ROADMAP.md)).
 > **Design references:** [design §N](../<design-doc>#<anchor>), invariant <id>.
 
 ## Goal
@@ -54,7 +49,7 @@ One paragraph: the capability that exists when this milestone is done, in produc
 
 **In:** <the concrete surface built now>
 
-**Out (later steps):** <each deferral with the step that picks it up>
+**Out (later milestones):** <each deferral with the milestone that picks it up>
 
 ## Architecture
 

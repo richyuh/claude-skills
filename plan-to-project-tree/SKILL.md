@@ -29,16 +29,16 @@ docs/plans/
 5. **Name by what it delivers, not how it works.** The label must stand alone with the description covered. Write the boring literal name first.
 6. **Invent nothing.** Every claim traces to the source doc. Where the source is silent, write an explicit `## Open questions` entry — never a plausible-sounding guess.
 7. **Milestone numbering is per project.** "Milestone 3" always means the third milestone of its own ROADMAP; never number across projects.
-8. **Every milestone and SPEC states exit criteria** — an observable condition, not "done".
+8. **Every milestone and SPEC states exit criteria** — an observable condition, not "done". A milestone without a SPEC states one provisional line; its SPEC firms it.
 
 ## Procedure
 
 1. **Pick the project directory.** Name it after the program being built, in product language. Reuse an existing `docs/plans/<project>/` when the source doc extends that program; create a new one when it is a separate program with its own milestone sequence. Everything below is written inside it.
-2. **Read the source doc in full.** Find its build-sequence / phases / steps section; that is the milestone raw material. Note invariants, numbered requirements, and open decisions — they get referenced, not restated.
-3. **Draft the milestone list.** Group steps into milestones by *deliverable capability* — each milestone is one sentence of the form "when this lands, X exists and is demonstrable". Mark which milestone is first externally showable. Propose a capability directory name per milestone.
-4. **Confirm before writing.** Show the user the milestone table (number, capability name, steps folded in, one-line meaning) and the proposed build order. Ask about any ordering deviation from the source doc. Do not create files until they confirm — renaming a tree later is expensive.
-5. **Write ROADMAP.md** — milestone table, step table with abridged exit criteria and status, long-lead external dependencies, open decisions gating early steps. Statuses start `not started` except work already done. **Run its review gate before writing anything under it.**
-6. **Write the active milestone's `SPEC.md`.** Later milestones live as ROADMAP rows until reached — a SPEC written years ahead of its build is fiction. **Run its review gate before writing feature plans**, which inherit every contract it gets wrong.
+2. **Read the source doc in full.** If it has a build-sequence / phases / steps section, that informs milestone order and boundaries; it is not a level in the tree, and its numbering is carried into no file you write. Note invariants, numbered requirements, and open decisions — they get referenced, not restated.
+3. **Draft the milestone list.** Derive milestones from the source doc as *deliverable capabilities* — each milestone is one sentence of the form "when this lands, X exists and is demonstrable". Mark which milestone is first externally showable. Propose a capability directory name per milestone.
+4. **Confirm before writing.** Show the user the milestone table (number, capability name, one-line meaning) and the proposed build order. Ask about any ordering deviation from the source doc. Do not create files until they confirm — renaming a tree later is expensive.
+5. **Write ROADMAP.md** — one milestone table with exit criterion, status and Plans link, long-lead external dependencies, open decisions keyed by milestone. Statuses start `not started` except work already done. **Run its review gate before writing anything under it.**
+6. **Write the active milestone's `SPEC.md`.** Later milestones live as ROADMAP rows until reached — a SPEC written years ahead of its build is fiction. **Run its review gate before writing feature plans**, which inherit every contract it gets wrong. Then update the milestone's ROADMAP row: exit criterion abridged from the SPEC, Plans linked to it.
 7. **Write the feature plans, split by PR chain.** Each `NN-` plan is one landable chain: 4-8 build items, its own tests, an entry in the SPEC. If a plan needs more than ~8 items, split it. A plan states decisions and contracts, not code or SQL. Number in build order; earlier plans must not depend on later ones. **Every plan gets its own review gate.**
 8. **Move the source doc into `docs/plans/<project>/`** with a `YYYY-MM-DD-` prefix if not already there, tag it `[DESIGN]`, and link it from every SPEC's "Design references" line.
 9. **Write/update `docs/plans/README.md`** — the structure block, the conventions list, and an index table (location, scope, status): a row per project linking its ROADMAP, then a row per doc within the project you just wrote.
@@ -46,7 +46,7 @@ docs/plans/
 
 ## When a milestone closes
 
-If the source doc is already the design doc of a `docs/plans/<project>/` that has a ROADMAP.md, the tree exists: write only the newly active milestone's SPEC.md and feature plans (steps 6–7, with their review gates), update the ROADMAP and `docs/plans/README.md` statuses and rows for them, and regenerate nothing that exists.
+If the source doc is already the design doc of a `docs/plans/<project>/` that has a ROADMAP.md, the tree exists: write only the newly active milestone's SPEC.md and feature plans (steps 6–7, with their review gates), update the milestone's ROADMAP row from the SPEC (exit criterion, status, Plans link) and the `docs/plans/README.md` rows for them, and regenerate nothing that exists.
 
 ## Review gates
 
@@ -61,7 +61,7 @@ For each doc, in that order:
 
 Review prompt per doc type:
 
-- **ROADMAP** — Does each milestone name a capability that is demonstrable on its own? Any milestone that cannot be shown to someone? Do the exit criteria state observable conditions? Any step that depends on a later step? Any long-lead dependency missing from the table?
+- **ROADMAP** — Review only milestone order, boundaries and dependencies; pass this prompt to `/review-plan` as `--focus`. Does each milestone name a capability that is demonstrable on its own? Any milestone that cannot be shown to someone? Any milestone that depends on a later one? Any long-lead dependency missing from the table? Exit criteria of milestones without a SPEC are provisional: do not review them for precision — each SPEC firms its own.
 - **SPEC** — Are the contracts complete enough to build against without guessing? Does anything conflict with the design doc (the design wins)? Are the exit criteria checkable by someone who did not write them? Does any claim lack support in the source doc — and should it be an open question instead?
 - **Feature plan** — Is this one landable PR chain, or two? Does it depend on a later-numbered plan? Does every build item have a test that locks the behavior? Are the decisions it pins for downstream work stated explicitly?
 
